@@ -17,6 +17,7 @@ header{background:rgba(9,11,16,.95);border-bottom:1px solid var(--bdr);padding:1
 .menu a:hover{color:var(--acc)}
 .btn{background:var(--acc);color:#05080d;padding:10px 18px;border-radius:10px;font-weight:700;border:none;cursor:pointer;text-decoration:none;font-size:14px;display:inline-block}
 .btn:hover{background:#67e8f9}
+.btn-out{background:transparent;color:var(--text);border:1px solid var(--bdr)}
 .hero{padding:32px 0 18px;text-align:center}
 .tag{display:inline-block;background:rgba(0,229,255,.1);color:var(--acc);padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:10px;border:1px solid rgba(0,229,255,.25)}
 h1{font-size:32px;margin-bottom:8px}.sub{color:var(--muted);font-size:15px;max-width:620px;margin:0 auto}
@@ -48,7 +49,7 @@ h2{font-size:24px;margin-bottom:6px}
 .addr-box{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
 footer{border-top:1px solid var(--bdr);padding:20px 0;text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.mbox{background:var(--card);border:1px solid var(--bdr);border-radius:16px;max-width:560px;padding:22px;font-size:13px;color:var(--muted)}
+.mbox{background:var(--card);border:1px solid var(--bdr);border-radius:16px;max-width:560px;padding:22px;font-size:13px;color:var(--muted);line-height:1.5}
 #toast{position:fixed;bottom:18px;right:18px;background:var(--acc);color:#05080d;font-weight:700;padding:11px 16px;border-radius:10px;display:none;z-index:40}
 @media(max-width:850px){.diag,.row,.grid3,.addr-box{grid-template-columns:1fr}h1{font-size:25px}}
 </style>
@@ -130,16 +131,15 @@ footer{border-top:1px solid var(--bdr);padding:20px 0;text-align:center;color:va
         <div style="font-size:15px;font-weight:700">Телефон и WhatsApp: <a href="tel:+79242460333" style="color:var(--acc);text-decoration:none">+7 (924) 246-03-33</a></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px">
-        <a href="https://wa.me" target="_blank" class="btn" style="text-align:center">Написать в WhatsApp</a>
+        <button class="btn" style="width:100%" onclick="openWA('Здравствуйте! Хочу записаться на ремонт в автосервис «Тачки» (Ленинградская, 91).')">Написать в WhatsApp</button>
 Используйте код с осторожностью.
-Открыть маршрут в 2ГИС
+Рассчитать ремонт на схеме
 
 
 Автосервис «Тачки» 24/7 · г. Уссурийск, ул. Ленинградская, 91 · Тел.: +7 (924) 246-03-33 · Политика конфиденциальности
 Политика конфиденциальности (152-ФЗ)
 Оператор персональных данных: Автосервис «Тачки» (г. Уссурийск, ул. Ленинградская, 91). Оставляя номер телефона и марку автомобиля, пользователь даёт согласие на обработку данных исключительно для расчёта стоимости ремонта и записи на обслуживание. Данные не передаются третьим лицам.
 Понятно
-
 
 const db={
 engine:{t:'Двигатель',h:'Двигатель, АКПП и ТО 24/7',d:'Замена масел, ГРМ и компьютерная диагностика.',s:[{i:'e1',n:'Замена масла в ДВС',m:'40 мин',p:1200},{i:'e2',n:'Диагностика сканером',m:'30 мин',p:1500},{i:'e3',n:'Замена масла в АКПП',m:'90 мин',p:3200}]},
@@ -162,20 +162,13 @@ document.getElementById('tot').textContent=sum.toLocaleString('ru-RU')+' ₽';do
 }
 function pickZ(k){cur=k;document.querySelectorAll('.zone').forEach(z=>z.classList.remove('active'));document.querySelectorAll([id^="z-${k}"]).forEach(z=>z.classList.add('active'));draw()}
 function openPol(e){e.preventDefault();document.getElementById('modal').style.display='flex'}
+function openWA(msg){window.open('wa.me')}
 function send(){
 const c=document.getElementById('carIn').value.trim(),t=document.getElementById('telIn').value.trim(),m=document.getElementById('toast');
 if(!document.getElementById('agree').checked){m.textContent='Подтвердите согласие с Политикой 152-ФЗ';m.style.display='block';setTimeout(()=>m.style.display='none',3000);return}
 if(!c||t.replace(/\D/g,'').length<10){m.textContent='Укажите марку авто и корректный телефон';m.style.display='block';setTimeout(()=>m.style.display='none',3000);return}
 const list=[...sel.values()].map(x=>x.n).join(', ');
-const txt=encodeURIComponent(Здравствуйте! Заявка с сайта «Тачки»:\nАвто: ${c}\nТел: ${t}\nРаботы: ${list}\nСмета: ${document.getElementById('tot').textContent});
-window.open('wa.me');
+openWA(Здравствуйте! Заявка с сайта «Тачки»:\nАвто: ${c}\nТел: ${t}\nРаботы: ${list}\nСмета: ${document.getElementById('tot').textContent});
 }
 draw();
-
-
-
-
-
-
-
 
