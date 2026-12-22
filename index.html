@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Автосервис «Тачки» 24/7 — Уссурийск, Ленинградская, 91</title>
 <style>
 :root{--bg:#090b10;--card:#11151f;--soft:#181e2c;--text:#f3f4f6;--muted:#8b95a5;--acc:#00e5ff;--warn:#f59e0b;--bdr:#222a3a}
@@ -13,10 +14,9 @@ header{background:rgba(9,11,16,.95);border-bottom:1px solid var(--bdr);padding:1
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font-size:20px;font-weight:800;letter-spacing:1.5px}.logo span{color:var(--acc)}
 .menu{display:flex;gap:18px;font-size:14px}
-.menu a{color:var(--muted);text-decoration:none;font-weight:600;transition:.2s}
+.menu a{color:var(--muted);text-decoration:none;font-weight:600}
 .menu a:hover{color:var(--acc)}
-.btn{background:var(--acc);color:#05080d;padding:10px 18px;border-radius:10px;font-weight:700;border:none;cursor:pointer;text-decoration:none;font-size:14px;display:inline-block}
-.btn:hover{background:#67e8f9}
+.btn{background:var(--acc);color:#05080d;padding:10px 18px;border-radius:10px;font-weight:700;border:none;cursor:pointer;text-decoration:none;font-size:14px;display:inline-block;text-align:center}
 .btn-out{background:transparent;color:var(--text);border:1px solid var(--bdr)}
 .hero{padding:32px 0 18px;text-align:center}
 .tag{display:inline-block;background:rgba(0,229,255,.1);color:var(--acc);padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:10px;border:1px solid rgba(0,229,255,.25)}
@@ -26,7 +26,7 @@ h2{font-size:24px;margin-bottom:6px}
 .diag{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:start}
 .bp{background:#0f1420;border:1px solid var(--bdr);border-radius:18px;padding:20px}
 .car{max-width:265px;margin:0 auto}svg{width:100%;height:auto;display:block}
-.zone{fill:rgba(0,229,255,.08);stroke:rgba(0,229,255,.5);stroke-width:1.5;cursor:pointer;transition:.2s}
+.zone{fill:rgba(0,229,255,.08);stroke:rgba(0,229,255,.5);stroke-width:1.5;cursor:pointer}
 .zone:hover{fill:rgba(0,229,255,.22);stroke:var(--acc)}
 .zone.active{fill:rgba(245,158,11,.28);stroke:var(--warn);stroke-width:3}
 .lbl{font-size:11px;fill:#cbd5e1;font-weight:700;pointer-events:none;text-anchor:middle}
@@ -55,40 +55,50 @@ footer{border-top:1px solid var(--bdr);padding:20px 0;text-align:center;color:va
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <div class="logo">ТАЧКИ<span>.</span>24/7</div>
-  <nav class="menu">
-    <a href="#diag">2D-Меню</a>
-    <a href="#prices">Цены</a>
-    <a href="#book">Запись</a>
-    <a href="#address">Адрес</a>
-  </nav>
-  <a href="tel:+79242460333" class="btn">+7 (924) 246-03-33</a>
-</div></header>
-
+<header>
+  <div class="wrap nav">
+    <div class="logo">ТАЧКИ<span>.</span>24/7</div>
+    <nav class="menu">
+      <a href="#diag">Меню</a>
+      <a href="#prices">Цены</a>
+      <a href="#book">Запись</a>
+      <a href="#address">Адрес</a>
+    </nav>
+    <a href="tel:+79242460333" class="btn">+7 (924) 246-03-33</a>
+  </div>
+</header>
 <main class="wrap">
   <section class="hero">
     <span class="tag">Уссурийск · ул. Ленинградская, 91 · Работаем 24/7</span>
     <h1>Автосервис «Тачки» — 2D-диагностика и расчёт ремонта</h1>
-    <p class="sub">Нажмите на нужный узел автомобиля на схеме — выберите работы и отправьте готовую смету мастеру в WhatsApp.</p>
+    <p class="sub">Нажмите на нужный узел автомобиля на схеме, выберите работы и отправьте готовую смету мастеру в WhatsApp.</p>
   </section>
-
   <section id="diag" class="sec diag">
     <div class="bp">
-      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px"><span style="color:var(--muted)">СХЕМА АВТО · ВИД СВЕРХУ</span><span style="color:var(--acc)">● Кликабельные зоны</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px">
+        <span style="color:var(--muted)">СХЕМА АВТО · ВИД СВЕРХУ</span>
+        <span style="color:var(--acc)">● Кликабельные зоны</span>
+      </div>
       <div class="car">
         <svg viewBox="0 0 260 470">
           <path d="M55,45 Q130,18 205,45 L218,110 L218,385 L202,435 Q130,452 58,435 L42,385 L42,110 Z" fill="#131926" stroke="#334155" stroke-width="2"/>
-          <path id="z-optics" class="zone" d="M58,42 Q130,20 202,42 L195,62 Q130,46 65,62 Z" onclick="pickZ('optics')"/><text x="130" y="45" class="lbl">ОПТИКА / БАМПЕР</text>
-          <rect id="z-engine" class="zone active" x="72" y="66" width="116" height="52" rx="10" onclick="pickZ('engine')"/><text x="130" y="96" class="lbl">ДВИГАТЕЛЬ И ТО</text>
-          <rect id="z-front" class="zone" x="34" y="88" width="28" height="58" rx="6" onclick="pickZ('front')"/><rect id="z-front2" class="zone" x="198" y="88" width="28" height="58" rx="6" onclick="pickZ('front')"/><text x="130" y="152" class="lbl" style="fill:#94a3b8;font-size:10px">← ПЕРЕДНЯЯ ОСЬ →</text>
-          <rect id="z-body" class="zone" x="68" y="182" width="124" height="140" rx="14" onclick="pickZ('body')"/><text x="130" y="252" class="lbl">КУЗОВ И ЭЛЕКТРИКА</text>
-          <rect id="z-rear" class="zone" x="34" y="325" width="28" height="58" rx="6" onclick="pickZ('rear')"/><rect id="z-rear2" class="zone" x="198" y="325" width="28" height="58" rx="6" onclick="pickZ('rear')"/><text x="130" y="362" class="lbl" style="fill:#94a3b8;font-size:10px">← ЗАДНЯЯ ПОДВЕСКА →</text>
-          <path id="z-exhaust" class="zone" d="M64,394 Q130,406 196,394 L198,430 Q130,446 62,430 Z" onclick="pickZ('exhaust')"/><text x="130" y="422" class="lbl">ВЫХЛОП И ГЛУШИТЕЛЬ</text>
+          <path id="z-optics" class="zone" d="M58,42 Q130,20 202,42 L195,62 Q130,46 65,62 Z" onclick="pickZ('optics')"/>
+          <text x="130" y="45" class="lbl">ОПТИКА / БАМПЕР</text>
+          <rect id="z-engine" class="zone active" x="72" y="66" width="116" height="52" rx="10" onclick="pickZ('engine')"/>
+          <text x="130" y="96" class="lbl">ДВИГАТЕЛЬ И ТО</text>
+          <rect id="z-front" class="zone" x="34" y="88" width="28" height="58" rx="6" onclick="pickZ('front')"/>
+          <rect id="z-front2" class="zone" x="198" y="88" width="28" height="58" rx="6" onclick="pickZ('front')"/>
+          <text x="130" y="152" class="lbl" style="fill:#94a3b8;font-size:10px">← ПЕРЕДНЯЯ ОСЬ →</text>
+          <rect id="z-body" class="zone" x="68" y="182" width="124" height="140" rx="14" onclick="pickZ('body')"/>
+          <text x="130" y="252" class="lbl">КУЗОВ И ЭЛЕКТРИКА</text>
+          <rect id="z-rear" class="zone" x="34" y="325" width="28" height="58" rx="6" onclick="pickZ('rear')"/>
+          <rect id="z-rear2" class="zone" x="198" y="325" width="28" height="58" rx="6" onclick="pickZ('rear')"/>
+          <text x="130" y="362" class="lbl" style="fill:#94a3b8;font-size:10px">← ЗАДНЯЯ ПОДВЕСКА →</text>
+          <path id="z-exhaust" class="zone" d="M64,394 Q130,406 196,394 L198,430 Q130,446 62,430 Z" onclick="pickZ('exhaust')"/>
+          <text x="130" y="422" class="lbl">ВЫХЛОП И ГЛУШИТЕЛЬ</text>
         </svg>
       </div>
     </div>
-
     <div id="book" class="panel">
       <div class="tabs" id="tabs"></div>
       <h3 id="zTitle" style="font-size:19px;margin-bottom:4px"></h3>
@@ -96,7 +106,10 @@ footer{border-top:1px solid var(--bdr);padding:20px 0;text-align:center;color:va
       <div id="srvList"></div>
       <div class="cart">
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <div><div style="font-size:12px;color:var(--muted)">ИТОГО ПО СМЕТЕ</div><div id="cnt" style="font-size:13px;color:var(--acc)">Выбрано: 1</div></div>
+          <div>
+            <div style="font-size:12px;color:var(--muted)">ИТОГО ПО СМЕТЕ</div>
+            <div id="cnt" style="font-size:13px;color:var(--acc)">Выбрано: 1</div>
+          </div>
           <div id="tot" style="font-size:28px;font-weight:800;color:var(--warn)">1 200 ₽</div>
         </div>
         <div class="chips" id="chips"></div>
@@ -111,7 +124,6 @@ footer{border-top:1px solid var(--bdr);padding:20px 0;text-align:center;color:va
       </div>
     </div>
   </section>
-
   <section id="prices" class="sec">
     <h2>Популярные услуги и цены</h2>
     <p style="color:var(--muted);font-size:14px">Честный прайс без навязанных работ · Принимаем в бокс круглосуточно</p>
@@ -121,7 +133,6 @@ footer{border-top:1px solid var(--bdr);padding:20px 0;text-align:center;color:va
       <div class="card"><h4>Компьютерная диагностика</h4><p>Чтение ошибок сканером, поиск утечек, автоэлектрика и запуск в мороз.</p><b>от 1 500 ₽</b></div>
     </div>
   </section>
-
   <section id="address" class="sec">
     <div class="addr-box">
       <div>
@@ -131,15 +142,23 @@ footer{border-top:1px solid var(--bdr);padding:20px 0;text-align:center;color:va
         <div style="font-size:15px;font-weight:700">Телефон и WhatsApp: <a href="tel:+79242460333" style="color:var(--acc);text-decoration:none">+7 (924) 246-03-33</a></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px">
-        <button class="btn" style="width:100%" onclick="openWA('Здравствуйте! Хочу записаться на ремонт в автосервис «Тачки» (Ленинградская, 91).')">Написать в WhatsApp</button>
 Используйте код с осторожностью.
+Написать в WhatsApp
 Рассчитать ремонт на схеме
 
 
-Автосервис «Тачки» 24/7 · г. Уссурийск, ул. Ленинградская, 91 · Тел.: +7 (924) 246-03-33 · Политика конфиденциальности
+
+
+Автосервис «Тачки» 24/7 · г. Уссурийск, ул. Ленинградская, 91 · +7 (924) 246-03-33 · Политика конфиденциальности
+
+
+
 Политика конфиденциальности (152-ФЗ)
-Оператор персональных данных: Автосервис «Тачки» (г. Уссурийск, ул. Ленинградская, 91). Оставляя номер телефона и марку автомобиля, пользователь даёт согласие на обработку данных исключительно для расчёта стоимости ремонта и записи на обслуживание. Данные не передаются третьим лицам.
+Оператор персональных данных: Автосервис «Тачки» (г. Уссурийск, ул. Ленинградская, 91). Номер телефона и марка авто используются только для расчёта стоимости ремонта и записи на обслуживание.
 Понятно
+
+
+
 
 const db={
 engine:{t:'Двигатель',h:'Двигатель, АКПП и ТО 24/7',d:'Замена масел, ГРМ и компьютерная диагностика.',s:[{i:'e1',n:'Замена масла в ДВС',m:'40 мин',p:1200},{i:'e2',n:'Диагностика сканером',m:'30 мин',p:1500},{i:'e3',n:'Замена масла в АКПП',m:'90 мин',p:3200}]},
@@ -149,26 +168,81 @@ optics:{t:'Оптика',h:'Автосвет и регулировка фар',d
 rear:{t:'Задняя ось',h:'Задняя подвеска и шиномонтаж',d:'Замена ступиц, сайлентблоков и круглосуточный шиномонтаж.',s:[{i:'r1',n:'Замена ступицы',m:'90 мин',p:2400},{i:'r2',n:'Шиномонтаж 4 колёс 24/7',m:'45 мин',p:2200}]},
 exhaust:{t:'Выхлоп',h:'Выхлопная система и сварка',d:'Сварка глушителя, замена гофры и прокладок.',s:[{i:'x1',n:'Замена гофры глушителя',m:'60 мин',p:3000},{i:'x2',n:'Сварка выхлопной системы',m:'45 мин',p:1500}]}
 };
-let cur='engine',sel=new Map([['e1',db.engine.s[0]]]);
-function draw(){
-const tb=document.getElementById('tabs');tb.innerHTML='';
-Object.keys(db).forEach(k=>{const b=document.createElement('button');b.className='tab'+(k===cur?' active':'');b.textContent=db[k].t;b.onclick=()=>pickZ(k);tb.appendChild(b)});
-const d=db[cur];document.getElementById('zTitle').textContent=d.h;document.getElementById('zDesc').textContent=d.d;
-const sl=document.getElementById('srvList');sl.innerHTML='';
-d.s.forEach(x=>{const r=document.createElement('div');r.className='srv'+(sel.has(x.i)?' picked':'');r.innerHTML=<div><b>${x.n}</b> <small style="color:var(--muted)">(${x.m})</small></div><b style="color:var(--acc)">${sel.has(x.i)?'✓ ':'+ '}${x.p.toLocaleString('ru-RU')} ₽</b>;r.onclick=()=>{sel.has(x.i)?sel.delete(x.i):sel.set(x.i,x);draw()};sl.appendChild(r)});
-let sum=0;const ch=document.getElementById('chips');ch.innerHTML='';
-sel.forEach(x=>{sum+=x.p;const c=document.createElement('span');c.className='chip';c.textContent=x.n;ch.appendChild(c)});
-document.getElementById('tot').textContent=sum.toLocaleString('ru-RU')+' ₽';document.getElementById('cnt').textContent='Выбрано: '+sel.size;
+let cur='engine';
+const sel=new Map([['e1',db.engine.s[0]]]);
+function showMsg(txt){
+const m=document.getElementById('toast');
+m.textContent=txt;
+m.style.display='block';
+setTimeout(function(){m.style.display='none';},3000);
 }
-function pickZ(k){cur=k;document.querySelectorAll('.zone').forEach(z=>z.classList.remove('active'));document.querySelectorAll([id^="z-${k}"]).forEach(z=>z.classList.add('active'));draw()}
-function openPol(e){e.preventDefault();document.getElementById('modal').style.display='flex'}
-function openWA(msg){window.open('wa.me')}
+function draw(){
+const tb=document.getElementById('tabs');
+tb.innerHTML='';
+Object.keys(db).forEach(function(k){
+const b=document.createElement('button');
+b.className='tab'+(k===cur?' active':'');
+b.textContent=db[k].t;
+b.onclick=function(){pickZ(k);};
+tb.appendChild(b);
+});
+const d=db[cur];
+document.getElementById('zTitle').textContent=d.h;
+document.getElementById('zDesc').textContent=d.d;
+const sl=document.getElementById('srvList');
+sl.innerHTML='';
+d.s.forEach(function(x){
+const r=document.createElement('div');
+r.className='srv'+(sel.has(x.i)?' picked':'');
+const left=document.createElement('div');
+const title=document.createElement('b');
+title.textContent=x.n+' ';
+const tm=document.createElement('small');
+tm.style.color='var(--muted)';
+tm.textContent='('+x.m+')';
+left.appendChild(title);
+left.appendChild(tm);
+const pr=document.createElement('b');
+pr.style.color='var(--acc)';
+pr.textContent=(sel.has(x.i)?'✓ ':'+ ')+x.p.toLocaleString('ru-RU')+' ₽';
+r.appendChild(left);
+r.appendChild(pr);
+r.onclick=function(){sel.has(x.i)?sel.delete(x.i):sel.set(x.i,x);draw();};
+sl.appendChild(r);
+});
+let sum=0;
+const ch=document.getElementById('chips');
+ch.innerHTML='';
+sel.forEach(function(x){
+sum+=x.p;
+const c=document.createElement('span');
+c.className='chip';
+c.textContent=x.n;
+ch.appendChild(c);
+});
+document.getElementById('tot').textContent=sum.toLocaleString('ru-RU')+' ₽';
+document.getElementById('cnt').textContent='Выбрано: '+sel.size;
+}
+function pickZ(k){
+cur=k;
+document.querySelectorAll('.zone').forEach(function(z){z.classList.remove('active');});
+document.querySelectorAll('[id^="z-'+k+'"]').forEach(function(z){z.classList.add('active');});
+draw();
+}
+function openPol(e){
+e.preventDefault();
+document.getElementById('modal').style.display='flex';
+}
+function openWA(msg){
+const url='wa.me;
+window.open(url,'_blank','noopener');
+}
 function send(){
-const c=document.getElementById('carIn').value.trim(),t=document.getElementById('telIn').value.trim(),m=document.getElementById('toast');
-if(!document.getElementById('agree').checked){m.textContent='Подтвердите согласие с Политикой 152-ФЗ';m.style.display='block';setTimeout(()=>m.style.display='none',3000);return}
-if(!c||t.replace(/\D/g,'').length<10){m.textContent='Укажите марку авто и корректный телефон';m.style.display='block';setTimeout(()=>m.style.display='none',3000);return}
-const list=[...sel.values()].map(x=>x.n).join(', ');
-openWA(Здравствуйте! Заявка с сайта «Тачки»:\nАвто: ${c}\nТел: ${t}\nРаботы: ${list}\nСмета: ${document.getElementById('tot').textContent});
+const c=document.getElementById('carIn').value.trim();
+const t=document.getElementById('telIn').value.trim();
+if(!document.getElementById('agree').checked){showMsg('Подтвердите согласие с Политикой 152-ФЗ');return;}
+if(!c||t.replace(/\D/g,'').length<10){showMsg('Укажите марку авто и корректный телефон');return;}
+const list=Array.from(sel.values()).map(function(x){return x.n;}).join(', ');
+openWA('Здравствуйте! Заявка с сайта «Тачки»:\nАвто: '+c+'\nТел: '+t+'\nРаботы: '+list+'\nСмета: '+document.getElementById('tot').textContent);
 }
 draw();
-
