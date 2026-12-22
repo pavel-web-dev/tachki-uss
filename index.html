@@ -234,7 +234,8 @@ e.preventDefault();
 document.getElementById('modal').style.display='flex';
 }
 function openWA(msg){
-const url='wa.me;
+  const url='https://'+'wa.me/79242460333?text='+encodeURIComponent(msg);
+
 window.open(url,'_blank','noopener');
 }
 function send(){
@@ -244,5 +245,10 @@ if(!document.getElementById('agree').checked){showMsg('Подтвердите с
 if(!c||t.replace(/\D/g,'').length<10){showMsg('Укажите марку авто и корректный телефон');return;}
 const list=Array.from(sel.values()).map(function(x){return x.n;}).join(', ');
 openWA('Здравствуйте! Заявка с сайта «Тачки»:\nАвто: '+c+'\nТел: '+t+'\nРаботы: '+list+'\nСмета: '+document.getElementById('tot').textContent);
+  }
+draw();
+</script>
+</body>
+</html>
 }
 draw();
