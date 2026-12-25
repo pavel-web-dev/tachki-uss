@@ -99,7 +99,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:v
           <rect id="z-rear2" class="zone" x="201" y="325" width="28" height="58" rx="7" onclick="pickZ('rear')"/>
           <text x="130" y="362" class="lbl" style="fill:#94a3b8;font-size:9.5px">← ЗАДНЯЯ ПОДВЕСКА →</text>
           <path id="z-exhaust" class="zone" d="M64,394 Q130,406 196,394 L198,430 Q130,446 62,430 Z" onclick="pickZ('exhaust')"/>
-Используйте код с осторожностью.
+
 ИТОГО ПО СМЕТЕ
 Выбрано: 1
 
@@ -171,3 +171,103 @@ const list=Array.from(sel.values()).map(function(x){return x.n;}).join(', ');
 openWA('Здравствуйте! Заявка с сайта «Тачки»:\nАвто: '+c+'\nТел: '+t+'\nРаботы: '+list+'\nСмета: '+document.getElementById('tot').textContent);
 }
 draw();
+          <text x="130" y="422" class="lbl">ВЫХЛОП И ГЛУШИТЕЛЬ</text>
+        </svg>
+      </div>
+    </div>
+    <div id="book" class="panel">
+      <div class="tabs" id="tabs"></div>
+      <h3 id="zTitle" style="font-size:20px;margin-bottom:4px"></h3>
+      <p id="zDesc" style="font-size:13px;color:var(--muted);margin-bottom:14px"></p>
+      <div id="srvList"></div>
+      <div class="cart">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--muted)">ИТОГО ПО СМЕТЕ</div>
+            <div id="cnt" style="font-size:13px;color:var(--cyan)">Выбрано: 1</div>
+          </div>
+          <div id="tot" class="tot">1 200 ₽</div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="row">
+          <input id="carIn" class="inp" placeholder="Марка авто (напр. Prius)">
+          <input id="telIn" type="tel" class="inp" placeholder="+7 (924) ___-__-__">
+        </div>
+        <button class="btn" style="width:100%" onclick="send()">Отправить смету в WhatsApp (24/7)</button>
+        <label style="font-size:11.5px;color:var(--muted);display:block;margin-top:9px">
+          <input id="agree" type="checkbox" checked> Согласен с <a href="#policy" onclick="openPol(event)" style="color:var(--amber2)">Политикой конфиденциальности (152-ФЗ)</a>
+        </label>
+      </div>
+    </div>
+  </section>
+  <section id="prices" class="sec">
+    <h2>Популярные услуги и цены</h2>
+    <p class="sec-sub">Честный прайс без навязанных работ · Принимаем в бокс круглосуточно</p>
+    <div class="grid3">
+      <div class="card"><span class="card-tag">Плановое ТО</span><h4>Экспресс-ТО и масла</h4><p>Замена масла в ДВС, АКПП, вариаторе, антифриза и всех фильтров.</p><b>от 1 200 ₽</b></div>
+      <div class="card"><span class="card-tag">Подвеска</span><h4>Ремонт ходовой и тормозов</h4><p>Диагностика на подъёмнике, замена стоек, рычагов, колодок и ступиц.</p><b>от 800 ₽</b></div>
+      <div class="card"><span class="card-tag">Диагностика</span><h4>Компьютерная диагностика</h4><p>Чтение ошибок сканером, поиск утечек, автоэлектрика и запуск в мороз.</p><b>от 1 500 ₽</b></div>
+    </div>
+  </section>
+  <section id="address" class="sec">
+    <div class="addr">
+      <div>
+        <div class="pill" style="margin-bottom:10px"><span class="dot"></span>Круглосуточный автотехцентр</div>
+        <h2 style="margin-bottom:8px">г. Уссурийск, ул. Ленинградская, 91</h2>
+        <p class="sec-sub" style="margin-bottom:12px">Работаем 24/7 без выходных и перерывов. Срочный ночной ремонт, запчасти в наличии и под заказ.</p>
+        <div style="font-size:15px;font-weight:700">Телефон и WhatsApp: <a href="tel:+79242460333" style="color:var(--amber2);text-decoration:none">+7 (924) 246-03-33</a></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn" onclick="openWA('Здравствуйте! Хочу записаться в автосервис «Тачки» (Ленинградская, 91).')">Написать в WhatsApp</button>
+        <a href="#diag" class="btn btn-ghost">Рассчитать ремонт на схеме</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  Автосервис «Тачки» 24/7 · г. Уссурийск, ул. Ленинградская, 91 · +7 (924) 246-03-33 ·
+  <a href="#policy" onclick="openPol(event)" style="color:var(--amber2)">Политика конфиденциальности</a>
+</footer>
+<div id="modal" onclick="this.style.display='none'">
+  <div class="mbox" onclick="event.stopPropagation()">
+    <h3 style="color:var(--text);margin-bottom:8px">Политика конфиденциальности (152-ФЗ)</h3>
+    <p style="margin-bottom:14px">Оператор персональных данных: Автосервис «Тачки» (г. Уссурийск, ул. Ленинградская, 91). Номер телефона и марка авто используются только для расчёта стоимости ремонта и записи на обслуживание.</p>
+    <button class="btn" onclick="document.getElementById('modal').style.display='none'">Понятно</button>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+const db={
+  engine:{t:'Двигатель',h:'Двигатель, АКПП и ТО 24/7',d:'Замена масел, ГРМ и компьютерная диагностика.',s:[{i:'e1',n:'Замена масла в ДВС',m:'40 мин',p:1200},{i:'e2',n:'Диагностика сканером',m:'30 мин',p:1500},{i:'e3',n:'Замена масла в АКПП',m:'90 мин',p:3200}]},
+  front:{t:'Передняя ось',h:'Передняя подвеска и тормоза',d:'Осмотр ходовой, замена колодок, стоек и приводов.',s:[{i:'f1',n:'Осмотр ходовой',m:'30 мин',p:800},{i:'f2',n:'Замена колодок',m:'45 мин',p:1400},{i:'f3',n:'Замена стоек (пара)',m:'90 мин',p:3000}]},
+  body:{t:'Электрика',h:'Автоэлектрика и запуск авто',d:'Поиск неисправностей проводки, генератора и стартера.',s:[{i:'b1',n:'Диагностика электрики',m:'60 мин',p:1500},{i:'b2',n:'Ремонт генератора / стартера',m:'2 ч',p:3500}]},
+  optics:{t:'Оптика',h:'Автосвет и регулировка фар',d:'Замена ламп, блоков розжига и полировка фар.',s:[{i:'o1',n:'Полировка фар (пара)',m:'60 мин',p:2000},{i:'o2',n:'Замена ламп / регулировка',m:'30 мин',p:900}]},
+  rear:{t:'Задняя ось',h:'Задняя подвеска и шиномонтаж',d:'Замена ступиц, сайлентблоков и круглосуточный шиномонтаж.',s:[{i:'r1',n:'Замена ступицы',m:'90 мин',p:2400},{i:'r2',n:'Шиномонтаж 4 колёс 24/7',m:'45 мин',p:2200}]},
+  exhaust:{t:'Выхлоп',h:'Выхлопная система и сварка',d:'Сварка глушителя, замена гофры и прокладок.',s:[{i:'x1',n:'Замена гофры глушителя',m:'60 мин',p:3000},{i:'x2',n:'Сварка выхлопной системы',m:'45 мин',p:1500}]}
+};
+let cur='engine';
+const sel=new Map([['e1',db.engine.s[0]]]);
+function showMsg(t){const m=document.getElementById('toast');m.textContent=t;m.style.display='block';setTimeout(()=>{m.style.display='none'},3000)}
+function draw(){
+  const tb=document.getElementById('tabs');tb.innerHTML='';
+  Object.keys(db).forEach(k=>{const b=document.createElement('button');b.className='tab'+(k===cur?' active':'');b.textContent=db[k].t;b.onclick=()=>pickZ(k);tb.appendChild(b)});
+  const d=db[cur];document.getElementById('zTitle').textContent=d.h;document.getElementById('zDesc').textContent=d.d;
+  const sl=document.getElementById('srvList');sl.innerHTML='';
+  d.s.forEach(x=>{const r=document.createElement('div');r.className='srv'+(sel.has(x.i)?' picked':'');const l=document.createElement('div');const b=document.createElement('b');b.textContent=x.n+' ';const s=document.createElement('small');s.style.color='var(--muted)';s.textContent='('+x.m+')';l.append(b,s);const p=document.createElement('b');p.style.color='var(--amber2)';p.textContent=(sel.has(x.i)?'✓ ':'+ ')+x.p.toLocaleString('ru-RU')+' ₽';r.append(l,p);r.onclick=()=>{sel.has(x.i)?sel.delete(x.i):sel.set(x.i,x);draw()};sl.appendChild(r)});
+  let sum=0;const ch=document.getElementById('chips');ch.innerHTML='';
+  sel.forEach(x=>{sum+=x.p;const c=document.createElement('span');c.className='chip';c.textContent=x.n;ch.appendChild(c)});
+  document.getElementById('tot').textContent=sum.toLocaleString('ru-RU')+' ₽';document.getElementById('cnt').textContent='Выбрано: '+sel.size;
+}
+function pickZ(k){cur=k;document.querySelectorAll('.zone').forEach(z=>z.classList.remove('active'));document.querySelectorAll('[id^="z-'+k+'"]').forEach(z=>z.classList.add('active'));draw()}
+function openPol(e){e.preventDefault();document.getElementById('modal').style.display='flex'}
+function openWA(msg){window.open('https://'+'wa.me/79242460333?text='+encodeURIComponent(msg),'_blank','noopener')}
+function send(){
+  const c=document.getElementById('carIn').value.trim(),t=document.getElementById('telIn').value.trim();
+  if(!document.getElementById('agree').checked){showMsg('Подтвердите согласие с Политикой 152-ФЗ');return}
+  if(!c||t.replace(/\D/g,'').length<10){showMsg('Укажите марку авто и корректный телефон');return}
+  openWA('Здравствуйте! Заявка с сайта «Тачки»:\nАвто: '+c+'\nТел: '+t+'\nРаботы: '+[...sel.values()].map(x=>x.n).join(', ')+'\nСмета: '+document.getElementById('tot').textContent);
+}
+draw();
+</script>
+</body>
+</html>
