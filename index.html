@@ -5,163 +5,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Автосервис «Тачки» 24/7 — Уссурийск, Ленинградская, 91</title>
 <style>
-:root{--bg:#090b10;--card:#11151f;--soft:#181e2c;--text:#f3f4f6;--muted:#8b95a5;--acc:#00e5ff;--warn:#f59e0b;--bdr:#222a3a}
+:root{--bg:#07090e;--card:rgba(17,23,36,.92);--soft:#172033;--line:rgba(148,163,184,.18);--text:#f8fafc;--muted:#94a3b8;--amber:#f59e0b;--amber2:#fbbf24;--cyan:#22d3ee}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
-.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
-header{background:rgba(9,11,16,.95);border-bottom:1px solid var(--bdr);padding:14px 0;position:sticky;top:0;z-index:20}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:20px;font-weight:800;letter-spacing:1.5px}.logo span{color:var(--acc)}
-.menu{display:flex;gap:18px;font-size:14px}
-.menu a{color:var(--muted);text-decoration:none;font-weight:600}
-.menu a:hover{color:var(--acc)}
-.btn{background:var(--acc);color:#05080d;padding:10px 18px;border-radius:10px;font-weight:700;border:none;cursor:pointer;text-decoration:none;font-size:14px;display:inline-block;text-align:center}
-.btn-out{background:transparent;color:var(--text);border:1px solid var(--bdr)}
-.hero{padding:32px 0 18px;text-align:center}
-.tag{display:inline-block;background:rgba(0,229,255,.1);color:var(--acc);padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:10px;border:1px solid rgba(0,229,255,.25)}
-h1{font-size:32px;margin-bottom:8px}.sub{color:var(--muted);font-size:15px;max-width:620px;margin:0 auto}
-.sec{padding:26px 0}
-h2{font-size:24px;margin-bottom:6px}
-.diag{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:start}
-.bp{background:#0f1420;border:1px solid var(--bdr);border-radius:18px;padding:20px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.5;min-height:100vh;background:radial-gradient(900px 460px at 14% -4%,rgba(245,158,11,.18),transparent 60%),radial-gradient(820px 440px at 88% 4%,rgba(34,211,238,.13),transparent 60%),linear-gradient(180deg,var(--bg),#0b101b 55%,var(--bg))}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,9,14,.84);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#090b10;background:linear-gradient(135deg,var(--amber2),var(--amber));box-shadow:0 6px 20px rgba(245,158,11,.35)}
+.logo{font-size:18px;font-weight:900;letter-spacing:1.4px}.logo span{color:var(--amber)}
+.menu{display:flex;gap:22px;font-size:14px}.menu a{color:var(--muted);text-decoration:none;font-weight:600}.menu a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:12px;border:none;cursor:pointer;font-size:14px;font-weight:800;text-decoration:none;color:#090b10;background:linear-gradient(135deg,var(--amber2),var(--amber));box-shadow:0 8px 24px rgba(245,158,11,.26)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.hero{padding:42px 0 24px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:var(--amber2);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);margin-bottom:16px}
+.dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.1;max-width:780px;margin:0 auto 14px;font-weight:900}h1 span{color:var(--amber2)}
+.sub{color:var(--muted);font-size:16px;max-width:610px;margin:0 auto 22px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:780px;margin:0 auto}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+.sec{padding:26px 0}h2{font-size:26px;font-weight:800;margin-bottom:6px}.sec-sub{color:var(--muted);font-size:14px}
+.diag{display:grid;grid-template-columns:.96fr 1.14fr;gap:22px;align-items:start}
+.bp,.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.38)}
+.bp{background:radial-gradient(280px 280px at 50% 52%,rgba(34,211,238,.12),transparent 72%),linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px),#0c121e;background-size:auto,24px 24px,24px 24px,auto}
 .car{max-width:265px;margin:0 auto}svg{width:100%;height:auto;display:block}
-.zone{fill:rgba(0,229,255,.08);stroke:rgba(0,229,255,.5);stroke-width:1.5;cursor:pointer}
-.zone:hover{fill:rgba(0,229,255,.22);stroke:var(--acc)}
-.zone.active{fill:rgba(245,158,11,.28);stroke:var(--warn);stroke-width:3}
-.lbl{font-size:11px;fill:#cbd5e1;font-weight:700;pointer-events:none;text-anchor:middle}
-.panel{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:22px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.tab{background:var(--soft);color:var(--muted);border:1px solid var(--bdr);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
-.tab.active{background:rgba(245,158,11,.15);color:var(--warn);border-color:var(--warn)}
-.srv{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:var(--soft);border:1px solid var(--bdr);border-radius:10px;margin-bottom:8px;cursor:pointer}
-.srv.picked{border-color:var(--acc);background:rgba(0,229,255,.08)}
-.cart{margin-top:16px;padding-top:14px;border-top:1px solid var(--bdr)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.chip{background:var(--soft);border:1px solid var(--bdr);padding:3px 8px;border-radius:6px;font-size:12px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.inp{width:100%;padding:10px;background:var(--bg);border:1px solid var(--bdr);border-radius:9px;color:var(--text);font-size:14px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:18px}
-.card h4{font-size:16px;margin-bottom:6px;color:var(--acc)}
-.card p{font-size:13px;color:var(--muted);margin-bottom:10px}
-.card b{font-size:18px;color:var(--warn)}
-.addr-box{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
-footer{border-top:1px solid var(--bdr);padding:20px 0;text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.mbox{background:var(--card);border:1px solid var(--bdr);border-radius:16px;max-width:560px;padding:22px;font-size:13px;color:var(--muted);line-height:1.5}
-#toast{position:fixed;bottom:18px;right:18px;background:var(--acc);color:#05080d;font-weight:700;padding:11px 16px;border-radius:10px;display:none;z-index:40}
-@media(max-width:850px){.diag,.row,.grid3,.addr-box{grid-template-columns:1fr}h1{font-size:25px}}
+.zone{fill:rgba(34,211,238,.09);stroke:rgba(34,211,238,.55);stroke-width:1.6;cursor:pointer;transition:.2s}
+.zone:hover{fill:rgba(34,211,238,.22);stroke:var(--cyan)}
+.zone.active{fill:rgba(245,158,11,.28);stroke:var(--amber2);stroke-width:2.6}
+.lbl{font-size:10.5px;fill:#f1f5f9;font-weight:800;pointer-events:none;text-anchor:middle}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.tab{background:var(--soft);color:var(--muted);border:1px solid var(--line);padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
+.tab.active{background:rgba(245,158,11,.16);color:var(--amber2);border-color:rgba(245,158,11,.55)}
+.srv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;background:rgba(23,32,51,.78);border:1px solid var(--line);border-radius:13px;margin-bottom:9px;cursor:pointer}
+.srv.picked{border-color:rgba(245,158,11,.6);background:linear-gradient(90deg,rgba(245,158,11,.15),rgba(23,32,51,.9))}
+.cart{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.tot{font-size:32px;font-weight:900;color:var(--amber2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.chip{background:var(--soft);border:1px solid var(--line);padding:4px 10px;border-radius:8px;font-size:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.inp{width:100%;padding:12px 13px;background:#080c14;border:1px solid var(--line);border-radius:11px;color:var(--text);font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--cyan);margin-bottom:6px;text-transform:uppercase}
+.card h4{font-size:18px;margin-bottom:6px}.card p{font-size:13.5px;color:var(--muted);margin-bottom:12px}.card b{font-size:21px;color:var(--amber2)}
+.addr{background:radial-gradient(380px 200px at 90% 10%,rgba(245,158,11,.15),transparent 70%),var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:center}
+footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+#modal{position:fixed;inset:0;background:rgba(2,6,23,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.mbox{background:#0f1624;border:1px solid var(--line);border-radius:18px;max-width:540px;padding:24px;font-size:13.5px;color:var(--muted)}
+#toast{position:fixed;bottom:18px;right:18px;background:var(--amber2);color:#090b10;font-weight:800;padding:12px 18px;border-radius:12px;display:none;z-index:40}
+@media(max-width:860px){.diag,.row,.grid3,.addr,.stats{grid-template-columns:1fr}.menu{display:none}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <div class="logo">ТАЧКИ<span>.</span>24/7</div>
-    <nav class="menu">
-      <a href="#diag">Меню</a>
-      <a href="#prices">Цены</a>
-      <a href="#book">Запись</a>
-      <a href="#address">Адрес</a>
-    </nav>
-    <a href="tel:+79242460333" class="btn">+7 (924) 246-03-33</a>
-  </div>
-</header>
-<main class="wrap">
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><span class="mark">Т</span><span class="logo">ТАЧКИ<span>.</span>24/7</span></a>
+  <nav class="menu"><a href="#diag">Меню</a><a href="#prices">Цены</a><a href="#book">Запись</a><a href="#address">Адрес</a></nav>
+  <a href="tel:+79242460333" class="btn">+7 (924) 246-03-33</a>
+</div></header>
+<main id="top" class="wrap">
   <section class="hero">
-    <span class="tag">Уссурийск · ул. Ленинградская, 91 · Работаем 24/7</span>
-    <h1>Автосервис «Тачки» — 2D-диагностика и расчёт ремонта</h1>
-    <p class="sub">Нажмите на нужный узел автомобиля на схеме, выберите работы и отправьте готовую смету мастеру в WhatsApp.</p>
+    <div class="pill"><span class="dot"></span>Уссурийск · ул. Ленинградская, 91 · Открыто 24/7</div>
+    <h1>Автосервис «Тачки» — <span>точная смета</span> по 2D-схеме авто</h1>
+    <p class="sub">Выберите узел на схеме автомобиля, отметьте нужные работы и отправьте готовый расчёт мастеру в WhatsApp.</p>
+    <div class="cta"><a href="#diag" class="btn">Рассчитать ремонт</a><a href="#address" class="btn btn-ghost">Как добраться</a></div>
+    <div class="stats">
+      <div class="stat"><b>24 / 7</b><span>Без выходных и перерывов</span></div>
+      <div class="stat"><b>от 800 ₽</b><span>Цены видны до начала работ</span></div>
+      <div class="stat"><b>1 минута</b><span>Смета сразу уходит в WhatsApp</span></div>
+    </div>
   </section>
   <section id="diag" class="sec diag">
     <div class="bp">
-      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px">
-        <span style="color:var(--muted)">СХЕМА АВТО · ВИД СВЕРХУ</span>
-        <span style="color:var(--acc)">● Кликабельные зоны</span>
-      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:12px"><span style="color:var(--muted)">СХЕМА АВТО · ВИД СВЕРХУ</span><span style="color:var(--cyan)">● НАЖМИТЕ НА ЗОНУ</span></div>
       <div class="car">
         <svg viewBox="0 0 260 470">
-          <path d="M55,45 Q130,18 205,45 L218,110 L218,385 L202,435 Q130,452 58,435 L42,385 L42,110 Z" fill="#131926" stroke="#334155" stroke-width="2"/>
-          <path id="z-optics" class="zone" d="M58,42 Q130,20 202,42 L195,62 Q130,46 65,62 Z" onclick="pickZ('optics')"/>
+          <path d="M55,46 Q130,16 205,46 L218,112 L218,386 L202,436 Q130,454 58,436 L42,386 L42,112 Z" fill="#101827" stroke="#334155" stroke-width="2"/>
+          <path d="M32,132 L43,126 L43,146 L32,142 Z" fill="#1e293b" stroke="#475569"/>
+          <path d="M228,132 L217,126 L217,146 L228,142 Z" fill="#1e293b" stroke="#475569"/>
+          <path d="M64,126 Q130,112 196,126 L186,174 Q130,164 74,174 Z" fill="#090f1a" stroke="#1e293b"/>
+          <path d="M72,332 Q130,342 188,332 L196,386 Q130,400 64,386 Z" fill="#090f1a" stroke="#1e293b"/>
+          <path id="z-optics" class="zone" d="M58,42 Q130,18 202,42 L195,62 Q130,45 65,62 Z" onclick="pickZ('optics')"/>
           <text x="130" y="45" class="lbl">ОПТИКА / БАМПЕР</text>
           <rect id="z-engine" class="zone active" x="72" y="66" width="116" height="52" rx="10" onclick="pickZ('engine')"/>
           <text x="130" y="96" class="lbl">ДВИГАТЕЛЬ И ТО</text>
-          <rect id="z-front" class="zone" x="34" y="88" width="28" height="58" rx="6" onclick="pickZ('front')"/>
-          <rect id="z-front2" class="zone" x="198" y="88" width="28" height="58" rx="6" onclick="pickZ('front')"/>
-          <text x="130" y="152" class="lbl" style="fill:#94a3b8;font-size:10px">← ПЕРЕДНЯЯ ОСЬ →</text>
+          <rect id="z-front" class="zone" x="31" y="88" width="28" height="58" rx="7" onclick="pickZ('front')"/>
+          <rect id="z-front2" class="zone" x="201" y="88" width="28" height="58" rx="7" onclick="pickZ('front')"/>
+          <text x="130" y="152" class="lbl" style="fill:#94a3b8;font-size:9.5px">← ПЕРЕДНЯЯ ОСЬ →</text>
           <rect id="z-body" class="zone" x="68" y="182" width="124" height="140" rx="14" onclick="pickZ('body')"/>
-          <text x="130" y="252" class="lbl">КУЗОВ И ЭЛЕКТРИКА</text>
-          <rect id="z-rear" class="zone" x="34" y="325" width="28" height="58" rx="6" onclick="pickZ('rear')"/>
-          <rect id="z-rear2" class="zone" x="198" y="325" width="28" height="58" rx="6" onclick="pickZ('rear')"/>
-          <text x="130" y="362" class="lbl" style="fill:#94a3b8;font-size:10px">← ЗАДНЯЯ ПОДВЕСКА →</text>
+          <text x="130" y="254" class="lbl">КУЗОВ И ЭЛЕКТРИКА</text>
+          <rect id="z-rear" class="zone" x="31" y="325" width="28" height="58" rx="7" onclick="pickZ('rear')"/>
+          <rect id="z-rear2" class="zone" x="201" y="325" width="28" height="58" rx="7" onclick="pickZ('rear')"/>
+          <text x="130" y="362" class="lbl" style="fill:#94a3b8;font-size:9.5px">← ЗАДНЯЯ ПОДВЕСКА →</text>
           <path id="z-exhaust" class="zone" d="M64,394 Q130,406 196,394 L198,430 Q130,446 62,430 Z" onclick="pickZ('exhaust')"/>
-          <text x="130" y="422" class="lbl">ВЫХЛОП И ГЛУШИТЕЛЬ</text>
-        </svg>
-      </div>
-    </div>
-    <div id="book" class="panel">
-      <div class="tabs" id="tabs"></div>
-      <h3 id="zTitle" style="font-size:19px;margin-bottom:4px"></h3>
-      <p id="zDesc" style="font-size:13px;color:var(--muted);margin-bottom:12px"></p>
-      <div id="srvList"></div>
-      <div class="cart">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <div>
-            <div style="font-size:12px;color:var(--muted)">ИТОГО ПО СМЕТЕ</div>
-            <div id="cnt" style="font-size:13px;color:var(--acc)">Выбрано: 1</div>
-          </div>
-          <div id="tot" style="font-size:28px;font-weight:800;color:var(--warn)">1 200 ₽</div>
-        </div>
-        <div class="chips" id="chips"></div>
-        <div class="row">
-          <input id="carIn" class="inp" placeholder="Марка авто (напр. Prius)">
-          <input id="telIn" type="tel" class="inp" placeholder="+7 (924) ___-__-__">
-        </div>
-        <button class="btn" style="width:100%" onclick="send()">Отправить смету в WhatsApp (24/7)</button>
-        <label style="font-size:11px;color:var(--muted);display:block;margin-top:8px">
-          <input id="agree" type="checkbox" checked> Согласен с <a href="#policy" onclick="openPol(event)" style="color:var(--acc)">Политикой конфиденциальности (152-ФЗ)</a>
-        </label>
-      </div>
-    </div>
-  </section>
-  <section id="prices" class="sec">
-    <h2>Популярные услуги и цены</h2>
-    <p style="color:var(--muted);font-size:14px">Честный прайс без навязанных работ · Принимаем в бокс круглосуточно</p>
-    <div class="grid3">
-      <div class="card"><h4>Экспресс-ТО и масла</h4><p>Замена масла в ДВС, АКПП, вариаторе, антифриза и всех фильтров.</p><b>от 1 200 ₽</b></div>
-      <div class="card"><h4>Ремонт ходовой и тормозов</h4><p>Диагностика на подъёмнике, замена стоек, рычагов, колодок и ступиц.</p><b>от 800 ₽</b></div>
-      <div class="card"><h4>Компьютерная диагностика</h4><p>Чтение ошибок сканером, поиск утечек, автоэлектрика и запуск в мороз.</p><b>от 1 500 ₽</b></div>
-    </div>
-  </section>
-  <section id="address" class="sec">
-    <div class="addr-box">
-      <div>
-        <span class="tag" style="margin-bottom:8px">Круглосуточный автотехцентр</span>
-        <h2 style="margin-bottom:8px">г. Уссурийск, ул. Ленинградская, 91</h2>
-        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Работаем 24/7 без выходных и перерывов. Срочный ночной ремонт, запчасти в наличии и под заказ.</p>
-        <div style="font-size:15px;font-weight:700">Телефон и WhatsApp: <a href="tel:+79242460333" style="color:var(--acc);text-decoration:none">+7 (924) 246-03-33</a></div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <button class="btn" onclick="openWA('Здравствуйте! Хочу записаться в автосервис «Тачки» (Ленинградская, 91).')">Написать в WhatsApp</button>
-        <a href="#diag" class="btn btn-out">Рассчитать ремонт на схеме</a>
-      </div>
-    </div>
-  </section>
-</main>
-<footer>
-  Автосервис «Тачки» 24/7 · г. Уссурийск, ул. Ленинградская, 91 · +7 (924) 246-03-33 · <a href="#policy" onclick="openPol(event)" style="color:var(--muted)">Политика конфиденциальности</a>
-</footer>
-<div id="modal" onclick="this.style.display='none'">
-  <div class="mbox" onclick="event.stopPropagation()">
-    <h3 style="color:var(--text);margin-bottom:8px">Политика конфиденциальности (152-ФЗ)</h3>
-    <p style="margin-bottom:12px">Оператор персональных данных: Автосервис «Тачки» (г. Уссурийск, ул. Ленинградская, 91). Номер телефона и марка авто используются только для расчёта стоимости ремонта и записи на обслуживание.</p>
-    <button class="btn" onclick="document.getElementById('modal').style.display='none'">Понятно</button>
-  </div>
-</div>
-<div id="toast"></div>
-<script>
-const db={
+Используйте код с осторожностью.
+ИТОГО ПО СМЕТЕ
+Выбрано: 1
 
+1 200 ₽
+
+
+
+
+
+
+Отправить смету в WhatsApp (24/7)
+Популярные услуги и цены
+Честный прайс без навязанных работ · Принимаем в бокс круглосуточно
+Плановое ТОЭкспресс-ТО и маслаЗамена масла в ДВС, АКПП, вариаторе, антифриза и всех фильтров.от 1 200 ₽
+ПодвескаРемонт ходовой и тормозовДиагностика на подъёмнике, замена стоек, рычагов, колодок и ступиц.от 800 ₽
+ДиагностикаКомпьютерная диагностикаЧтение ошибок сканером, поиск утечек, автоэлектрика и запуск в мороз.от 1 500 ₽
+Круглосуточный автотехцентр
+г. Уссурийск, ул. Ленинградская, 91
+Работаем 24/7 без выходных и перерывов. Срочный ночной ремонт, запчасти в наличии и под заказ.
+Телефон и WhatsApp: +7 (924) 246-03-33
+
+
+Написать в WhatsApp
+Рассчитать ремонт на схеме
+
+
+
+
+Автосервис «Тачки» 24/7 · г. Уссурийск, ул. Ленинградская, 91 · +7 (924) 246-03-33 · Политика конфиденциальности
+
+
+
+Политика конфиденциальности (152-ФЗ)
+Оператор персональных данных: Автосервис «Тачки» (г. Уссурийск, ул. Ленинградская, 91). Номер телефона и марка авто используются только для расчёта стоимости ремонта и записи на обслуживание.
+Понятно
+
+
+
+
+const db={
 engine:{t:'Двигатель',h:'Двигатель, АКПП и ТО 24/7',d:'Замена масел, ГРМ и компьютерная диагностика.',s:[{i:'e1',n:'Замена масла в ДВС',m:'40 мин',p:1200},{i:'e2',n:'Диагностика сканером',m:'30 мин',p:1500},{i:'e3',n:'Замена масла в АКПП',m:'90 мин',p:3200}]},
 front:{t:'Передняя ось',h:'Передняя подвеска и тормоза',d:'Осмотр ходовой, замена колодок, стоек и приводов.',s:[{i:'f1',n:'Осмотр ходовой',m:'30 мин',p:800},{i:'f2',n:'Замена колодок',m:'45 мин',p:1400},{i:'f3',n:'Замена стоек (пара)',m:'90 мин',p:3000}]},
 body:{t:'Электрика',h:'Автоэлектрика и запуск авто',d:'Поиск неисправностей проводки, генератора и стартера.',s:[{i:'b1',n:'Диагностика электрики',m:'60 мин',p:1500},{i:'b2',n:'Ремонт генератора / стартера',m:'2 ч',p:3500}]},
@@ -171,83 +149,25 @@ exhaust:{t:'Выхлоп',h:'Выхлопная система и сварка',
 };
 let cur='engine';
 const sel=new Map([['e1',db.engine.s[0]]]);
-function showMsg(txt){
-const m=document.getElementById('toast');
-m.textContent=txt;
-m.style.display='block';
-setTimeout(function(){m.style.display='none';},3000);
-}
+function showMsg(txt){const m=document.getElementById('toast');m.textContent=txt;m.style.display='block';setTimeout(function(){m.style.display='none';},3000);}
 function draw(){
-const tb=document.getElementById('tabs');
-tb.innerHTML='';
-Object.keys(db).forEach(function(k){
-const b=document.createElement('button');
-b.className='tab'+(k===cur?' active':'');
-b.textContent=db[k].t;
-b.onclick=function(){pickZ(k);};
-tb.appendChild(b);
-});
-const d=db[cur];
-document.getElementById('zTitle').textContent=d.h;
-document.getElementById('zDesc').textContent=d.d;
-const sl=document.getElementById('srvList');
-sl.innerHTML='';
-d.s.forEach(function(x){
-const r=document.createElement('div');
-r.className='srv'+(sel.has(x.i)?' picked':'');
-const left=document.createElement('div');
-const title=document.createElement('b');
-title.textContent=x.n+' ';
-const tm=document.createElement('small');
-tm.style.color='var(--muted)';
-tm.textContent='('+x.m+')';
-left.appendChild(title);
-left.appendChild(tm);
-const pr=document.createElement('b');
-pr.style.color='var(--acc)';
-pr.textContent=(sel.has(x.i)?'✓ ':'+ ')+x.p.toLocaleString('ru-RU')+' ₽';
-r.appendChild(left);
-r.appendChild(pr);
-r.onclick=function(){sel.has(x.i)?sel.delete(x.i):sel.set(x.i,x);draw();};
-sl.appendChild(r);
-});
-let sum=0;
-const ch=document.getElementById('chips');
-ch.innerHTML='';
-sel.forEach(function(x){
-sum+=x.p;
-const c=document.createElement('span');
-c.className='chip';
-c.textContent=x.n;
-ch.appendChild(c);
-});
-document.getElementById('tot').textContent=sum.toLocaleString('ru-RU')+' ₽';
-document.getElementById('cnt').textContent='Выбрано: '+sel.size;
+const tb=document.getElementById('tabs');tb.innerHTML='';
+Object.keys(db).forEach(function(k){const b=document.createElement('button');b.className='tab'+(k===cur?' active':'');b.textContent=db[k].t;b.onclick=function(){pickZ(k);};tb.appendChild(b);});
+const d=db[cur];document.getElementById('zTitle').textContent=d.h;document.getElementById('zDesc').textContent=d.d;
+const sl=document.getElementById('srvList');sl.innerHTML='';
+d.s.forEach(function(x){const r=document.createElement('div');r.className='srv'+(sel.has(x.i)?' picked':'');const left=document.createElement('div');const t=document.createElement('b');t.textContent=x.n+' ';const tm=document.createElement('small');tm.style.color='var(--muted)';tm.textContent='('+x.m+')';left.appendChild(t);left.appendChild(tm);const pr=document.createElement('b');pr.style.color='var(--amber2)';pr.textContent=(sel.has(x.i)?'✓ ':'+ ')+x.p.toLocaleString('ru-RU')+' ₽';r.appendChild(left);r.appendChild(pr);r.onclick=function(){sel.has(x.i)?sel.delete(x.i):sel.set(x.i,x);draw();};sl.appendChild(r);});
+let sum=0;const ch=document.getElementById('chips');ch.innerHTML='';
+sel.forEach(function(x){sum+=x.p;const c=document.createElement('span');c.className='chip';c.textContent=x.n;ch.appendChild(c);});
+document.getElementById('tot').textContent=sum.toLocaleString('ru-RU')+' ₽';document.getElementById('cnt').textContent='Выбрано: '+sel.size;
 }
-function pickZ(k){
-cur=k;
-document.querySelectorAll('.zone').forEach(function(z){z.classList.remove('active');});
-document.querySelectorAll('[id^="z-'+k+'"]').forEach(function(z){z.classList.add('active');});
-draw();
-}
-function openPol(e){
-e.preventDefault();
-document.getElementById('modal').style.display='flex';
-}
-function openWA(msg){
-  const url='https://'+'wa.me/79242460333?text='+encodeURIComponent(msg);
-
-window.open(url,'_blank','noopener');
-}
+function pickZ(k){cur=k;document.querySelectorAll('.zone').forEach(function(z){z.classList.remove('active');});document.querySelectorAll('[id^="z-'+k+'"]').forEach(function(z){z.classList.add('active');});draw();}
+function openPol(e){e.preventDefault();document.getElementById('modal').style.display='flex';}
+function openWA(msg){window.open('https://'+'wa.me/79242460333?text='+encodeURIComponent(msg),'_blank','noopener');}
 function send(){
-const c=document.getElementById('carIn').value.trim();
-const t=document.getElementById('telIn').value.trim();
+const c=document.getElementById('carIn').value.trim(),t=document.getElementById('telIn').value.trim();
 if(!document.getElementById('agree').checked){showMsg('Подтвердите согласие с Политикой 152-ФЗ');return;}
 if(!c||t.replace(/\D/g,'').length<10){showMsg('Укажите марку авто и корректный телефон');return;}
 const list=Array.from(sel.values()).map(function(x){return x.n;}).join(', ');
 openWA('Здравствуйте! Заявка с сайта «Тачки»:\nАвто: '+c+'\nТел: '+t+'\nРаботы: '+list+'\nСмета: '+document.getElementById('tot').textContent);
-  }
+}
 draw();
-</script>
-</body>
-</html>
